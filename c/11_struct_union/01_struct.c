@@ -1,25 +1,35 @@
 #include<stdio.h>
 #include<conio.h>
 
-struct student{
-	int rollno;
-	float marks;
+struct player{
+	int num;
+	int run;
+	int wicket;
 	char name[20];
 };
 
 int main()
 {
-	struct student s;
-	printf("Enter your rollno : ");
-	scanf("%d",&s.rollno);
-	printf("Enter your Name : ");
+	struct player s;
+	printf("Enter player num : ");
+	scanf("%d",&s.num);
+	printf("Enter player name : ");
 	scanf("%s",&s.name);
-	printf("Enter your marks : ");
-	scanf("%f",&s.marks);
+	printf("Enter player run : ");
+	scanf("%f",&s.run);
+	printf("Enter player wicket : ");
+	scanf("%f",&s.wicket);
 	
-	printf("\n----student details----");
-	printf("\nroll no : %d",s.rollno);
+	
+	
+	
+	
+	printf("\n----player score----");
+	printf("\nnum : %d",s.num);
 	printf("\nname : %s",s.name);
-	printf("\nMarks : %.2f",s.marks);
+	printf("\nrun : %d",s.run);
+	printf("\nwicket : %d",s.wicket);
+	
+	
 	return 0;
 }

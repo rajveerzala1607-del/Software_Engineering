@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        request.auth.token.role == 'admin'
+      );
+    }
+
+    // Publicly readable catalog; admin-only writes
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Public storefront metadata collections; admin-only writes
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
+
+    // User profile documents: owner can read/write profile fields ONLY.
+    // Users can NEVER assign themselves `role`, `admin`, or `isAdmin`.
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(['role', 'admin', 'isAdmin']);
+
+      allow update: if isSignedIn()
+        && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'admin', 'isAdmin']);
+
+      allow delete: if isAdmin();
+
+      // Saved delivery addresses subcollection: strictly owner-scoped
+      match /addresses/{addressId} {
+        allow read, write: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      }
+    }
+
+    // Orders: patrons can create and read their own orders, and cancel eligible orders; admins manage all
+    match /orders/{orderId} {
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'cancelledAtISO', 'cancellationReason'])
+        && request.resource.data.status == 'Cancelled'
+        && resource.data.status in ['Atelier Confirmed', 'Artisan Crafting', 'Order Placed']
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Admin-only settings, audit logs, and analytics collections
+    match /admin/{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

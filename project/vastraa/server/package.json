@@ -1,0 +1,14 @@
+{
+  "name": "vastraa-admin-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Server-side Firebase Admin SDK custom claim assignment and token verification for VASTRAA",
+  "scripts": {
+    "start": "node verifyAdminServer.js",
+    "set-admin": "node setAdminClaim.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

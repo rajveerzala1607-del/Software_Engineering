@@ -1,0 +1,110 @@
+{
+  "admin": [
+    {
+      "id": "1",
+      "name": "admin",
+      "email": "admin@gmail.com",
+      "password": "1234"
+    },
+    {
+      "id": "2",
+      "name": "subadmin",
+      "email": "subadmin@gmail.com",
+      "password": "123456"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "jay",
+      "email": "jay@gmail.com",
+      "password": 123456,
+      "status": "unblock"
+    },
+    {
+      "id": "2",
+      "name": "ketan",
+      "email": "ketan@gmail.com",
+      "password": 123456,
+      "status": "block"
+    },
+    {
+      "id": "jVFHa5Ncn0I",
+      "name": "parth",
+      "email": "parth@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "Dr-lryO4IuI",
+      "name": "nirav",
+      "email": "nirav@gmail.com",
+      "password": "4321",
+      "status": "unblock"
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "name": "Wedding",
+      "img": "https://images.squarespace-cdn.com/content/v1/583b56c446c3c4b39122af6b/1588866775616-43I1V2QT4A7GSE4978G8/family+style"
+    },
+    {
+      "id": "2",
+      "name": "Wedding",
+      "img": "https://mywhitesandwedding.com/wp-content/uploads/2022/06/Bride-and-groom-celebrate-wedding-with-their-guest-during-evening-in-the-reception-ss220623-1024x597.jpg"
+    },
+    {
+      "id": "yAzVkBJgA_A",
+      "name": "Cocktail",
+      "img": "https://img.magnific.com/free-photo/close-up-cocktail-glass_23-2151596010.jpg"
+    },
+    {
+      "id": "lg9SBKXg4_U",
+      "name": "Corporate",
+      "img": "https://static.vecteezy.com/system/resources/thumbnails/046/517/606/small_2x/diverse-colleagues-dinner-meeting-lunch-in-office-restaurant-businessmen-group-cafeteria-cafe-discussion-business-fine-dining-corporate-teamwork-expensive-tasty-dish-food-coworkers-photo.jpg"
+    }
+  ],
+  "menus": [
+    {
+      "id": "1",
+      "name": "Paneer",
+      "price": "23",
+      "desc": "asdhakusdhaskudh",
+      "type": "starter",
+      "img": "https://b.zmtcdn.com/data/dish_photos/59c/6e042c25b39f457925f054e3e556b59c.jpg?output-format=webp"
+    },
+    {
+      "id": "2",
+      "name": "Pizza",
+      "price": "30",
+      "desc": "asdhakusd dsfh askudh",
+      "type": "starter",
+      "img": "https://b.zmtcdn.com/data/dish_photos/086/2b86c1e8fb771f76309c4c10926be086.jpg?output-format=webp"
+    },
+    {
+      "id": "3",
+      "name": "gujarati",
+      "price": "26",
+      "desc": "asdhakusd dsfh askudh",
+      "type": "Maincourse",
+      "img": "https://b.zmtcdn.com/data/pictures/8/112168/8a88d6d3ef872def159472a1df5f2282.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*"
+    },
+    {
+      "id": "4",
+      "name": "South Indian",
+      "price": "45",
+      "desc": "asdhakusd dsfh askudh",
+      "type": "Maincourse",
+      "img": "https://b.zmtcdn.com/data/pictures/9/20817279/0b7472e3adce84c594f654d6ed0d21db.jpeg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*"
+    },
+    {
+      "id": "5",
+      "name": "Cock",
+      "price": "15",
+      "desc": "asdhakusd dsfh askudh",
+      "type": "drinks",
+      "img": "https://b.zmtcdn.com/data/pictures/5/18924015/eabd8c8818998e6553f30490ce600a33_featured_v2.jpg?output-format=webp"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
